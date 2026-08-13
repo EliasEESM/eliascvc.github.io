@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Capacitación | Elías Sánchez</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #007E75;
+            --primary-dark: #005a54;
+            --primary-light: #e6f2f1;
+            --dark: #1f2937;
+            --gray-bg: #f3f4f6;
+            --gray-light: #ffffff;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Tipografía y Textos */
+        h1, h2, h3, h4 { color: var(--dark); }
+        .text-highlight { color: var(--primary); }
+        
+        /* Contenedores */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header con Logo Posicionado */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-logo {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            height: 65px;
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Sección de Perfil */
+        .profile-section {
+            background: var(--gray-light);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: -3rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            border: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-image {
+            flex-shrink: 0;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-light);
+            object-fit: cover;
+            background-color: var(--border); 
+        }
+
+        .profile-text h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Tarjetas Base */
+        .card {
+            background: var(--gray-light);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Lista de Impacto (Proyectos Apilados) */
+        .impact-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .impact-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .impact-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            flex-shrink: 0;
+            background-color: var(--gray-light);
+        }
+
+        .impact-content {
+            flex: 1;
+        }
+
+        .impact-content h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        .impact-content p {
+            font-size: 0.95rem;
+        }
+
+        /* Grid de Propuesta de Inversión */
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 2rem;
+            background: var(--gray-light);
+            position: relative;
+        }
+
+        .course-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-price {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 1.5rem 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .total-box {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .total-box span {
+            color: #10b981; 
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividad para móviles */
+        @media (max-width: 768px) {
+            .header-logo {
+                position: static;
+                display: block;
+                margin: 0 auto 1.5rem auto;
+            }
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-image { margin: 0 auto; }
+            
+            .impact-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            .impact-img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <img src="cvc.png" alt="Logo CVC" class="header-logo">
+            <h1>Propuesta de Capacitación</h1>
+            <p>Para optimizar procesos, implementar soluciones tecnológicas y desarrollar servicios de validación.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SECCIÓN DE PERFIL -->
+        <section class="profile-section">
+            <img src="perfil.jpg" alt="Elías Eduardo Sánchez Mora" class="profile-image">
+            <div class="profile-text">
+                <h2>Elías Eduardo Sánchez Mora</h2>
+                <p style="color: var(--text-muted); font-weight: 600; margin-bottom: 1rem;">Ingeniero de Validación</p>
+                <p>Mi enfoque es identificar necesidades reales para crear soluciones que mejoren el flujo de trabajo para la empresa. Poseo algunas de las habilidades y bases técnicas para desarrollar estas soluciones, el siguiente paso es estandarizarlas, perfeccionarlas y potenciarlas.</p>
+            </div>
+        </section>
+
+        <!-- RESULTADOS DEMOSTRADOS (Apilados) -->
+        <section class="card">
+            <h2 class="card-title">Antecedentes: Implementaciones en CVC de Occidente</h2>
+            <p style="color: var(--text-muted);">Las iniciativas tecnológicas que he podido desarrollar internamente han demostrado un impacto positivo en la reducción de tiempos de ejecución y costos:</p>
+            
+            <div class="impact-stack">
+                <!-- PROYECTO 1 -->
+                <div class="impact-box">
+                    <img src="imagen1.png" alt="Visión Artificial" class="impact-img">
+                    <div class="impact-content">
+                        <h4>Reducción de Tiempo en Curva de Calibración de Termohigrómetros</h4>
+                        <p>Implementación de software de <strong>Visión Artificial</strong>.<br> Desarrollé un pipeline que ordena informes de calibración, extrae información de escaneos en PDF, calcula coeficientes polinómicos y actualiza la base de datos de los termohigrómetros, erradicando errores de transcripción manual y mejorando el tiempo de ejecución, logrando pasar de días o semanas a tan solo un par de minutos.</p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 2 -->
+                <div class="impact-box">
+                    <img src="imagen2.png" alt="Mapeos Ambientales" class="impact-img">
+                    <div class="impact-content">
+                        <h4>Eficiencia en Mapeos Ambientales</h4>
+                        <p>Aplicación que ejecuta <strong>curvas de calibración automáticas</strong>.<br> Desarrollé una aplicación que realiza el ajuste del sesgo de la calibración más reciente de cada termohigrómetro, agrupa y formatea la información de cada instrumento para finalmente hacer su inserción directa en el formato final, eliminando el procesamiento manual de cada instrumento individualmente.</p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 3 -->
+                <div class="impact-box">
+                    <img src="imagen3.png" alt="Lógica Inalámbrica" class="impact-img">
+                    <div class="impact-content">
+                        <h4>Solución Inalámbrica al KAYE AVS 2015</h4>
+                        <p>Integración de <strong>lógica inalámbrica (router)</strong> entre la consola y la base del Validator KAYE 2015.<br> Se eludió un costoso mantenimiento correctivo de los pines de la base de docking por parte del proveedor externo ya que se pudo implementar a un bajo costo una solución inalámbrica entre la consola y el validator, por lo que la reparación se puede postergar sin obstaculizar las actividades de validación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPUESTA DE INVERSIÓN (LOS DOS PILARES) -->
+        <section class="card">
+            <h2 class="card-title">Estrategia de Inversión</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">El objetivo, además de llevar estas herramientas ya desarrolladas a un nivel profesional y completamente auditable, es crear otras bajo un plan de <strong>Validación de Sistemas Computarizados</strong>, y esto a su vez, nos puede llevar a desarrollar un nuevo servicio de validación en CVC de Occidente.</p>
+            
+            <div class="investment-grid">
+                
+                <!-- CURSO 1: LEGAL (AP Resolve) -->
+                <div class="course-card">
+                    <span class="tag">PILAR REGULATORIO</span>
+                    <h3>Curso de Validación de Sistemas Computarizados (CSV)</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Por: AP Resolve / Imparte: Q.F.B. Julio Jiménez</p>
+                    <div class="course-price">$6,250 MXN <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: normal;">(Precio Preventa)</span></div>
+                    
+                    <ul style="margin-bottom: 1.5rem; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted);">
+                        <li style="margin-bottom: 0.5rem;"><strong>Se obtiene:</strong> Constancia de Habilidades DC-3 (STPS) para el expediente corporativo.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Aplicación:</strong> Estructuración de matrices de trazabilidad y protocolos bajo GAMP 5 para justificar legalmente el software ante COFEPRIS y FDA.</li>
+                        <li><strong>Fechas:</strong> 20 y 21 de octubre de 2026.</li>
+                    </ul>
+                    <a href="https://www.apresolve.com/octubre-2026/9002774/20-21-oct-2026-online-validacion-de-sistemas-computarizados" target="_blank" class="btn btn-outline">Ver Temario Oficial</a>
+                </div>
+
+                <!-- CURSO 2: TECNOLÓGICO (Platzi) -->
+                <div class="course-card">
+                    <span class="tag">PILAR TECNOLÓGICO PARA EL DESARROLLO</span>
+                    <h3>Licencia Anual para Adquisición de Habilidades</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Por: Platzi (Plan Expert Anual)</p>
+                    <div class="course-price">~$3,990 MXN <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: normal;">(Anual)</span></div>
+                    
+                    <ul style="margin-bottom: 1.5rem; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted);">
+                        <li style="margin-bottom: 0.5rem;"><strong>Entregable Clave:</strong> Desarrollo de flujos ETL (Extracción, Transformación y Carga) siguiendo la ruta de Data Science con Python y Pandas.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Aplicación Inmediata en CVC:</strong> Generación automatizada de protocolos y reportes de calificación, procesamiento masivo de datos metrológicos de termohigrómetros, Validator's y Keysight.</li>
+                        <li><strong>Bono Anual:</strong> Con esta suscripción tendré acceso a módulos futuros para creación de APIs y despliegue de Inteligencia Artificial (LangChain) que puedan involucrar más procesos a futuro no solo de validación, sino también a nivel de cotización y ventas, metrología, manejo automatizado de bases de datos de clientes, etc.</li>
+                    </ul>
+                    <a href="https://platzi.com/" target="_blank" class="btn btn-outline">Ver Ruta de Data Science</a>
+                </div>
+            </div>
+
+            <div class="total-box">
+                Inversión Total Estimada: <span>~$10,240 MXN</span>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem; font-weight: 300; opacity: 0.9;">Un costo ínfimo comparado con el valor de abrir una nueva línea de negocio comercial para la empresa y automatizar procesos.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Elaborado por Elías Eduardo Sánchez Mora | Ingeniero de Validación | CVC de Occidente | 2026</p>
+    </footer>
+
+</body>
+</html>
